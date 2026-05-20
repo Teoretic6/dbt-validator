@@ -1,0 +1,46 @@
+{
+  "files_reviewed": [
+    "models/marts/recent_orders.sql"
+  ],
+  "findings": [
+    {
+      "check_name": "null_comparison",
+      "id": "null_comparison:models/marts/recent_orders.sql:5:null-comparison",
+      "line": 5,
+      "message": "SQL NULL checks should usually use `IS NULL` or `IS NOT NULL`; equality comparisons with NULL do not behave like normal boolean comparisons.",
+      "metadata": {},
+      "path": "models/marts/recent_orders.sql",
+      "severity": "warning",
+      "source": "deterministic",
+      "title": "Suspicious NULL comparison"
+    },
+    {
+      "check_name": "hardcoded_date_filter",
+      "id": "hardcoded_date_filter:models/marts/recent_orders.sql:6:hardcoded-date-filter",
+      "line": 6,
+      "message": "A fixed date in model SQL can silently age. Prefer a documented variable, source freshness boundary, or incremental predicate when this is intentional.",
+      "metadata": {},
+      "path": "models/marts/recent_orders.sql",
+      "severity": "info",
+      "source": "deterministic",
+      "title": "Hardcoded date filter"
+    },
+    {
+      "check_name": "relative_date_function",
+      "id": "relative_date_function:models/marts/recent_orders.sql:7:relative-date-function",
+      "line": 7,
+      "message": "Relative clock functions make dbt model output depend on run time. Confirm the model should change as time passes.",
+      "metadata": {},
+      "path": "models/marts/recent_orders.sql",
+      "severity": "info",
+      "source": "deterministic",
+      "title": "Non-deterministic date function in model SQL"
+    }
+  ],
+  "summary": {
+    "files_reviewed": 1,
+    "findings": 3,
+    "semantic_error": null,
+    "semantic_provider": "off"
+  }
+}

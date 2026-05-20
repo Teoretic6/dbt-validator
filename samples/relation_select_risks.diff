@@ -1,0 +1,9 @@
+diff --git a/models/staging/stg_orders.sql b/models/staging/stg_orders.sql
+--- a/models/staging/stg_orders.sql
++++ b/models/staging/stg_orders.sql
+@@ -1,3 +1,5 @@
+-select order_id
+-from {{ source('raw', 'orders') }}
++select * from analytics.raw.orders
++left join warehouse.dim.customers c
++    on orders.customer_id = c.customer_id

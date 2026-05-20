@@ -1,0 +1,16 @@
+dbt-validator Non-Commercial License Notice
+
+Copyright (c) 2026 dbt-validator contributors.
+
+This repository, including its source code, tests, documentation, and sample
+files, is licensed under the PolyForm Noncommercial License 1.0.0.
+
+SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+Full license text: https://polyformproject.org/licenses/noncommercial/1.0.0/
+
+Commercial use is not permitted under this license. To use this test-task code
+for commercial purposes, you must obtain a separate written commercial license
+from the copyright holder.
+
+This file is a notice. The full license terms are the terms published at the
+official PolyForm license URL above.

@@ -1,0 +1,17 @@
+diff --git a/models/marts/customer_activity.sql b/models/marts/customer_activity.sql
+--- a/models/marts/customer_activity.sql
++++ b/models/marts/customer_activity.sql
+@@ -1,6 +1,12 @@
+ with customers as (
+     select customer_id
+     from {{ ref('stg_customers') }}
++),
++activity as (
++    select c.customer_id, e.event_id, i.sku
++    from customers c
++    left join {{ ref('events') }} e
++    left join {{ ref('order_items') }} i
++        on 1 = 1
+ )
+ select *
+ from customers

@@ -1,0 +1,11 @@
+diff --git a/models/marts/recent_orders.sql b/models/marts/recent_orders.sql
+--- a/models/marts/recent_orders.sql
++++ b/models/marts/recent_orders.sql
+@@ -1,5 +1,8 @@
+ select
+     order_id,
+     customer_id
+ from {{ ref('stg_orders') }}
++where cancelled_at = null
++  and order_date >= '2025-01-01'
++  and loaded_at < current_timestamp()

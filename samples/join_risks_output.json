@@ -1,0 +1,57 @@
+{
+  "files_reviewed": [
+    "models/marts/customer_activity.sql"
+  ],
+  "findings": [
+    {
+      "check_name": "join_fanout",
+      "id": "join_fanout:models/marts/customer_activity.sql:8:fanout-heuristic",
+      "line": 8,
+      "message": "This join targets a relation name that often contains multiple rows per entity. Confirm uniqueness or aggregate before joining.",
+      "metadata": {},
+      "path": "models/marts/customer_activity.sql",
+      "severity": "info",
+      "source": "deterministic",
+      "title": "Possible join fanout"
+    },
+    {
+      "check_name": "join_predicate",
+      "id": "join_predicate:models/marts/customer_activity.sql:8:missing-predicate",
+      "line": 8,
+      "message": "This join does not include an ON or USING clause in the changed diff context.",
+      "metadata": {},
+      "path": "models/marts/customer_activity.sql",
+      "severity": "error",
+      "source": "deterministic",
+      "title": "Join without a visible predicate"
+    },
+    {
+      "check_name": "join_fanout",
+      "id": "join_fanout:models/marts/customer_activity.sql:9:fanout-heuristic",
+      "line": 9,
+      "message": "This join targets a relation name that often contains multiple rows per entity. Confirm uniqueness or aggregate before joining.",
+      "metadata": {},
+      "path": "models/marts/customer_activity.sql",
+      "severity": "info",
+      "source": "deterministic",
+      "title": "Possible join fanout"
+    },
+    {
+      "check_name": "join_predicate",
+      "id": "join_predicate:models/marts/customer_activity.sql:9:weak-predicate",
+      "line": 9,
+      "message": "The join predicate appears to be `ON true` or `ON 1 = 1`, which behaves like a cross join.",
+      "metadata": {},
+      "path": "models/marts/customer_activity.sql",
+      "severity": "error",
+      "source": "deterministic",
+      "title": "Join predicate is always true"
+    }
+  ],
+  "summary": {
+    "files_reviewed": 1,
+    "findings": 4,
+    "semantic_error": null,
+    "semantic_provider": "off"
+  }
+}

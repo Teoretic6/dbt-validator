@@ -1,0 +1,90 @@
+{
+  "files_reviewed": [
+    "models/marts/customer_order_summary.sql"
+  ],
+  "findings": [
+    {
+      "check_name": "semantic_mock",
+      "id": "semantic_mock:models/marts/customer_order_summary.sql:0:incremental-unique-key",
+      "line": null,
+      "message": "The changed SQL mentions incremental behavior but no `unique_key` is visible in the diff context.",
+      "metadata": {},
+      "path": "models/marts/customer_order_summary.sql",
+      "severity": "info",
+      "source": "semantic",
+      "title": "Review incremental model configuration"
+    },
+    {
+      "check_name": "hardcoded_relation",
+      "id": "hardcoded_relation:models/marts/customer_order_summary.sql:8:hardcoded-relation",
+      "line": 8,
+      "message": "Relation `analytics.raw.orders` appears hardcoded. Prefer dbt `ref()` or `source()` so environments remain portable.",
+      "metadata": {},
+      "path": "models/marts/customer_order_summary.sql",
+      "severity": "warning",
+      "source": "deterministic",
+      "title": "Hardcoded schema or database reference"
+    },
+    {
+      "check_name": "select_star",
+      "id": "select_star:models/marts/customer_order_summary.sql:8:select-star",
+      "line": 8,
+      "message": "SELECT * makes downstream contracts fragile. Select the required columns explicitly.",
+      "metadata": {},
+      "path": "models/marts/customer_order_summary.sql",
+      "severity": "warning",
+      "source": "deterministic",
+      "title": "Avoid SELECT * in dbt models"
+    },
+    {
+      "check_name": "join_fanout",
+      "id": "join_fanout:models/marts/customer_order_summary.sql:13:fanout-heuristic",
+      "line": 13,
+      "message": "This join targets a relation name that often contains multiple rows per entity. Confirm uniqueness or aggregate before joining.",
+      "metadata": {},
+      "path": "models/marts/customer_order_summary.sql",
+      "severity": "info",
+      "source": "deterministic",
+      "title": "Possible join fanout"
+    },
+    {
+      "check_name": "join_predicate",
+      "id": "join_predicate:models/marts/customer_order_summary.sql:13:weak-predicate",
+      "line": 13,
+      "message": "The join predicate appears to be `ON true` or `ON 1 = 1`, which behaves like a cross join.",
+      "metadata": {},
+      "path": "models/marts/customer_order_summary.sql",
+      "severity": "error",
+      "source": "deterministic",
+      "title": "Join predicate is always true"
+    },
+    {
+      "check_name": "cross_join",
+      "id": "cross_join:models/marts/customer_order_summary.sql:15:cross-join",
+      "line": 15,
+      "message": "Cross joins can create large row multipliers. Confirm this is intentional or add a join predicate.",
+      "metadata": {},
+      "path": "models/marts/customer_order_summary.sql",
+      "severity": "error",
+      "source": "deterministic",
+      "title": "Cross join introduced"
+    },
+    {
+      "check_name": "hardcoded_relation",
+      "id": "hardcoded_relation:models/marts/customer_order_summary.sql:16:hardcoded-relation",
+      "line": 16,
+      "message": "Relation `analytics.raw.orders` appears hardcoded. Prefer dbt `ref()` or `source()` so environments remain portable.",
+      "metadata": {},
+      "path": "models/marts/customer_order_summary.sql",
+      "severity": "warning",
+      "source": "deterministic",
+      "title": "Hardcoded schema or database reference"
+    }
+  ],
+  "summary": {
+    "files_reviewed": 1,
+    "findings": 7,
+    "semantic_error": null,
+    "semantic_provider": "mock"
+  }
+}

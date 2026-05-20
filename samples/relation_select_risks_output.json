@@ -1,0 +1,46 @@
+{
+  "files_reviewed": [
+    "models/staging/stg_orders.sql"
+  ],
+  "findings": [
+    {
+      "check_name": "hardcoded_relation",
+      "id": "hardcoded_relation:models/staging/stg_orders.sql:1:hardcoded-relation",
+      "line": 1,
+      "message": "Relation `analytics.raw.orders` appears hardcoded. Prefer dbt `ref()` or `source()` so environments remain portable.",
+      "metadata": {},
+      "path": "models/staging/stg_orders.sql",
+      "severity": "warning",
+      "source": "deterministic",
+      "title": "Hardcoded schema or database reference"
+    },
+    {
+      "check_name": "select_star",
+      "id": "select_star:models/staging/stg_orders.sql:1:select-star",
+      "line": 1,
+      "message": "SELECT * makes downstream contracts fragile. Select the required columns explicitly.",
+      "metadata": {},
+      "path": "models/staging/stg_orders.sql",
+      "severity": "warning",
+      "source": "deterministic",
+      "title": "Avoid SELECT * in dbt models"
+    },
+    {
+      "check_name": "hardcoded_relation",
+      "id": "hardcoded_relation:models/staging/stg_orders.sql:2:hardcoded-relation",
+      "line": 2,
+      "message": "Relation `warehouse.dim.customers` appears hardcoded. Prefer dbt `ref()` or `source()` so environments remain portable.",
+      "metadata": {},
+      "path": "models/staging/stg_orders.sql",
+      "severity": "warning",
+      "source": "deterministic",
+      "title": "Hardcoded schema or database reference"
+    }
+  ],
+  "summary": {
+    "files_reviewed": 1,
+    "findings": 3,
+    "semantic_error": null,
+    "semantic_provider": "off"
+  }
+}
